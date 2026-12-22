@@ -104,7 +104,7 @@ async def test_a_picture_lost_in_a_power_cut_does_not_block_the_queue(make_queue
     assert store.job(lost.id).state == "lost"
 
 
-async def test_cancelling_the_current_job_lets_the_next_one_print(make_queue, simulated, store, picture):
+async def test_canceling_the_current_job_lets_the_next_one_print(make_queue, simulated, store, picture):
     queue = make_queue()
     simulated.sheet_seconds = 0.2
     async with running(queue.run()):

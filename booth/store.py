@@ -38,7 +38,7 @@ class Job:
     copies: int
     printed: int
     attempt: int
-    state: str  # waiting, done, cancelled, or lost (its picture went with a power cut)
+    state: str  # waiting, done, canceled, or lost (its picture went with a power cut)
 
     @property
     def sheet_name(self) -> str:

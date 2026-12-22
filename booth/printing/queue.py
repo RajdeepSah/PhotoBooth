@@ -123,7 +123,7 @@ class PrintQueue:
 
     async def cancel(self, job: Job) -> None:
         async with self._lock:
-            self._store.finish_job(job, "cancelled")
+            self._store.finish_job(job, "canceled")
             if self._sheet and self._sheet.job_id == job.id:
                 await self._printer.cancel(self._sheet.number)
                 if self._ink_is_down(self._health):

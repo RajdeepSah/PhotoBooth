@@ -13,7 +13,7 @@ from .base import Health, Sheet
 log = logging.getLogger(__name__)
 
 IDLE, PROCESSING, STOPPED = 3, 4, 5
-CANCELLED, ABORTED, COMPLETED = 7, 8, 9
+CANCELED, ABORTED, COMPLETED = 7, 8, 9
 
 # Gutenprint's name for each pass, as it appears in the queue's message.
 PASSES = {"Feeding Paper": "feeding", "Printing YELLOW": "yellow", "Printing MAGENTA": "magenta",
@@ -97,7 +97,7 @@ class CupsPrinter:
         state = reply.jobs[0]["job-state"][0]
         if state == COMPLETED:
             return Sheet.PRINTED
-        return Sheet.REFUSED if state in (CANCELLED, ABORTED) else Sheet.WAITING
+        return Sheet.REFUSED if state in (CANCELED, ABORTED) else Sheet.WAITING
 
     async def resume(self) -> None:
         await self._client.request(ipp.RESUME_PRINTER, as_admin=True)
@@ -106,7 +106,7 @@ class CupsPrinter:
         try:
             await self._client.request(ipp.CANCEL_JOB, [(ipp.INTEGER, "job-id", number)])
         except ipp.IppError as error:
-            log.info("sheet %s could not be cancelled: %s", number, error)  # it had already finished
+            log.info("sheet %s could not be canceled: %s", number, error)  # it had already finished
 
     def _plugged_in(self) -> bool:
         """A printer that is off vanishes from USB. CUPS only notices when it next prints."""

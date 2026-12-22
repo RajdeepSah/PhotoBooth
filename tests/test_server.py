@@ -16,9 +16,9 @@ from booth.media import MEDIA
 pytestmark = pytest.mark.usefixtures("quick_polls")
 
 
-def jpeg(colour="teal", size=(1920, 1080), kind="JPEG"):
+def jpeg(color="teal", size=(1920, 1080), kind="JPEG"):
     out = io.BytesIO()
-    Image.new("RGB", size, colour).save(out, kind)
+    Image.new("RGB", size, color).save(out, kind)
     return out.getvalue()
 
 
@@ -36,15 +36,15 @@ class Browser:
             assert reply.status == expect, raw[:200]
             return json.loads(raw) if reply.content_type == "application/json" else raw
 
-    async def shoot(self, layout="postcard", colours=("teal", "coral", "gold", "navy")):
+    async def shoot(self, layout="postcard", colors=("teal", "coral", "gold", "navy")):
         session = (await self.ask("POST", "sessions", {"layout": layout}, expect=201))["id"]
         shots = {"strip": 3, "postcard": 1, "grid": 4}[layout]
-        for number, colour in zip(range(1, shots + 1), colours):
-            await self.ask("PUT", f"sessions/{session}/shots/{number}", jpeg(colour), expect=204)
+        for number, color in zip(range(1, shots + 1), colors):
+            await self.ask("PUT", f"sessions/{session}/shots/{number}", jpeg(color), expect=204)
         return session
 
     async def print(self, session, expect=201, **changes):
-        wanted = {"look": "colour", "card": "white", "copies": 1, **changes}
+        wanted = {"look": "color", "card": "white", "copies": 1, **changes}
         return await self.ask("POST", f"sessions/{session}/print", wanted, expect=expect)
 
     async def log_in(self):
@@ -95,7 +95,7 @@ async def test_what_passengers_approve_is_what_prints(browser):
 
 async def test_a_retake_replaces_only_that_photo(browser):
     session = await browser.shoot("strip", ("red", "red", "red"))
-    look = f"sessions/{session}/preview.jpg?look=colour&card=white"
+    look = f"sessions/{session}/preview.jpg?look=color&card=white"
     await browser.ask("PUT", f"sessions/{session}/shots/2", jpeg("blue"), expect=204)
     preview = Image.open(io.BytesIO(await browser.ask("GET", look)))
     column = [preview.getpixel((preview.width // 4, round(preview.height * at))) for at in (0.14, 0.41, 0.67)]
@@ -110,7 +110,7 @@ async def test_photos_are_gone_once_printed_and_the_print_follows(open_browser):
     await browser.print(session)
     assert len(browser.photos_held()) <= 1  # only the finished sheet, for the printer
     await until(lambda: browser.printed() and not browser.photos_held())
-    await browser.ask("GET", f"sessions/{session}/preview.jpg?look=colour&card=white", expect=409)
+    await browser.ask("GET", f"sessions/{session}/preview.jpg?look=color&card=white", expect=409)
 
 
 async def test_starting_again_erases_the_people_before(browser):
@@ -130,7 +130,7 @@ async def test_photos_left_by_a_crash_are_erased_at_the_next_start(open_browser)
 
 async def test_a_double_tap_on_print_prints_once(browser):
     session = await browser.shoot()
-    taps = await asyncio.gather(*(browser.http.post(f"/api/sessions/{session}/print", json={"look": "colour", "card": "white", "copies": 1})
+    taps = await asyncio.gather(*(browser.http.post(f"/api/sessions/{session}/print", json={"look": "color", "card": "white", "copies": 1})
                                   for _ in range(3)))
     assert sorted(tap.status for tap in taps) == [201, 409, 409]
     await until(browser.printed)
@@ -151,7 +151,7 @@ async def test_nonsense_gets_an_answer_not_a_crash(browser):
     await browser.ask("POST", "sessions", b"{", expect=400)
     session = (await browser.ask("POST", "sessions", {"layout": "strip"}, expect=201))["id"]
     await browser.ask("PUT", f"sessions/{session}/shots/9", jpeg(), expect=409)
-    await browser.ask("GET", f"sessions/{session}/preview.jpg?look=colour&card=white", expect=409)  # no photos yet
+    await browser.ask("GET", f"sessions/{session}/preview.jpg?look=color&card=white", expect=409)  # no photos yet
     await browser.ask("GET", f"sessions/{session}/preview.jpg", expect=400)
     await browser.print(session, look="sepia", expect=409)
     await browser.print(session, copies="two", expect=400)
@@ -227,7 +227,7 @@ async def test_the_test_sheet_prints_even_when_the_booth_is_closed(browser):
     assert Image.open(browser.printed()[0]).size == MEDIA["selphy-postcard"].size
 
 
-async def test_reprinting_and_cancelling(browser):
+async def test_reprinting_and_canceling(browser):
     await browser.log_in()
     job = (await browser.print(await browser.shoot()))["job"]
     await until(browser.printed)
@@ -238,7 +238,7 @@ async def test_reprinting_and_cancelling(browser):
     browser.printer.sheet_seconds = 30
     slow = (await browser.print(await browser.shoot()))["job"]
     await browser.ask("POST", f"driver/jobs/{slow}/cancel")
-    assert (await until_job(browser, slow, "cancelled"))["printed"] == 0
+    assert (await until_job(browser, slow, "canceled"))["printed"] == 0
     await browser.ask("POST", "driver/jobs/missing/cancel", expect=409)
 
 
@@ -264,7 +264,7 @@ async def test_pages_are_locked_down_and_photos_never_cached(browser):
     assert page.status == 200
     assert "default-src 'self'" in page.headers["Content-Security-Policy"]
     session = await browser.shoot()
-    preview = await browser.http.get(f"/api/sessions/{session}/preview.jpg?look=colour&card=white")
+    preview = await browser.http.get(f"/api/sessions/{session}/preview.jpg?look=color&card=white")
     assert preview.headers["Cache-Control"] == "no-store"
     assert (await browser.http.get("/web/../config.py")).status == 404
 

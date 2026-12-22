@@ -16,11 +16,11 @@ from booth.app import Booth, make_printer
 FAULTS = {fault.code: fault for fault in vars(faults).values() if isinstance(fault, faults.Fault)}
 
 
-async def main(folder: str, port: int, idle_seconds: int) -> None:
+async def main(folder: str, port: int, idle_seconds: int, sheet_seconds: int) -> None:
     settings = config.parse({
         "business": {"name": "Backseat Booth", "price": "$5 a print", "pay_url": "https://example.com/tip"},
         "session": {"countdown": 1, "idle_seconds": idle_seconds},
-        "printer": {"sheet_seconds": 5},
+        "printer": {"sheet_seconds": sheet_seconds},
         "driver": {"pin": "2468", "shutdown_command": ["true"]},
         "storage": {"photos": f"{folder}/photos", "data": f"{folder}/data"},
         "server": {"port": port},
@@ -43,4 +43,4 @@ async def main(folder: str, port: int, idle_seconds: int) -> None:
 
 
 logging.basicConfig(level=logging.WARNING)
-asyncio.run(main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3])))
+asyncio.run(main(sys.argv[1], *map(int, sys.argv[2:])))

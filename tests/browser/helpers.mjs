@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const PYTHON = existsSync(join(ROOT, '.venv/bin/python')) ? join(ROOT, '.venv/bin/python') : 'python3';
+export const PYTHON = existsSync(join(ROOT, '.venv/bin/python')) ? join(ROOT, '.venv/bin/python') : 'python3';
 
 export const PIN = '2468';
 
@@ -27,10 +27,10 @@ const freePort = () => new Promise((resolve) => {
   });
 });
 
-export async function startBooth({ camera = true, idleSeconds = 60, viewport = { width: 1280, height: 800 }, scale = 1 } = {}) {
+export async function startBooth({ camera = true, idleSeconds = 60, sheetSeconds = 5, viewport = { width: 1280, height: 800 }, scale = 1 } = {}) {
   const folder = mkdtempSync(join(scratch, 'booth-'));
   const port = await freePort();
-  const server = spawn(PYTHON, [join(ROOT, 'tests/browser/serve_booth.py'), folder, port, idleSeconds],
+  const server = spawn(PYTHON, [join(ROOT, 'tests/browser/serve_booth.py'), folder, port, idleSeconds, sheetSeconds],
     { cwd: ROOT, env: { ...process.env, PYTHONPATH: ROOT }, stdio: ['pipe', 'pipe', 'inherit'] });
   const answers = createInterface({ input: server.stdout })[Symbol.asyncIterator]();
   await answers.next();

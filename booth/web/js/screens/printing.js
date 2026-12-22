@@ -10,7 +10,7 @@ export function printing(booth) {
   const detail = h('p.lead');
   const steps = h('ol.steps', {}, STEPS.map(([, name]) => h('li', {}, name)));
   const moving = h('div', {}, steps,
-    h('p.small', {}, 'Hands off the paper: it slides in and out four times, once for each colour and once for the gloss.'));
+    h('p.small', {}, 'Hands off the paper: it slides in and out four times, once for each color and once for the gloss.'));
 
   return {
     sign: 'Printing',

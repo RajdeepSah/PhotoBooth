@@ -25,9 +25,9 @@ def store(tmp_path):
 @pytest.fixture
 def picture(tmp_path):
     """Makes a small stand-in for a finished print."""
-    def make(colour="red"):
+    def make(color="red"):
         path = tmp_path / "finished.png"
-        Image.new("RGB", (40, 60), colour).save(path)
+        Image.new("RGB", (40, 60), color).save(path)
         return path
     return make
 

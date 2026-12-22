@@ -23,7 +23,7 @@ const booth = {
   about: null,    // what never changes: the name, the layouts and so on
   status: null,   // what the printer is up to; null while the server is away
   session: null,  // { id, layout, photos: Map of number to picture address }
-  look: 'colour',
+  look: 'color',
   card: 'white',
   brighter: false,
   copies: 1,
@@ -56,7 +56,7 @@ function leave() {
     request('DELETE', `sessions/${booth.session.id}`).catch(() => {});
     for (const address of booth.session.photos.values()) URL.revokeObjectURL(address);
   }
-  Object.assign(booth, { session: null, look: 'colour', card: 'white', brighter: false, copies: 1 });
+  Object.assign(booth, { session: null, look: 'color', card: 'white', brighter: false, copies: 1 });
   go('start');
 }
 

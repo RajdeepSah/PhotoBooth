@@ -10,11 +10,11 @@ from booth.media import MEDIA
 DAY = date(2026, 12, 5)
 
 
-def photos(count, colour=(200, 60, 40)):
-    return [Image.new("RGB", (1920, 1080), colour) for _ in range(count)]
+def photos(count, color=(200, 60, 40)):
+    return [Image.new("RGB", (1920, 1080), color) for _ in range(count)]
 
 
-def draw(layout, media="selphy-postcard", look="colour", card="white", name="Backseat Booth", shots=None):
+def draw(layout, media="selphy-postcard", look="color", card="white", name="Backseat Booth", shots=None):
     layout = LAYOUTS[layout]
     return compose(layout, MEDIA[media], shots or photos(layout.shots), look=look, card=card, name=name, day=DAY)
 
@@ -56,11 +56,11 @@ def test_the_two_strips_match():
 
 
 def test_shots_go_in_the_order_they_were_taken():
-    colours = [(250, 0, 0), (0, 250, 0), (0, 0, 250), (250, 250, 0)]
-    grid = draw("grid", shots=[photos(1, colour)[0] for colour in colours])
-    for colour, (left, top, right, bottom) in zip(colours, plan(LAYOUTS["grid"], MEDIA["selphy-postcard"]).frames, strict=True):
+    colors = [(250, 0, 0), (0, 250, 0), (0, 0, 250), (250, 250, 0)]
+    grid = draw("grid", shots=[photos(1, color)[0] for color in colors])
+    for color, (left, top, right, bottom) in zip(colors, plan(LAYOUTS["grid"], MEDIA["selphy-postcard"]).frames, strict=True):
         middle = grid.getpixel(((left + right) // 2, (top + bottom) // 2))
-        assert [value > 200 for value in middle] == [value > 200 for value in colour]
+        assert [value > 200 for value in middle] == [value > 200 for value in color]
 
 
 def test_a_long_name_shrinks_to_fit():
@@ -94,7 +94,7 @@ def test_brighter_lifts_dark_faces_without_washing_out_the_window():
     assert after.getpixel(window) == before.getpixel(window) == (255, 255, 255)
 
 
-def test_colour_trim_and_centring_change_only_the_paper():
+def test_color_trim_and_centering_change_only_the_paper():
     media, picture = MEDIA["selphy-postcard"], draw("postcard")
     plain = for_printer(picture, media, Printer())
     cooler = for_printer(picture, media, Printer(red=0.9, blue=1.1))

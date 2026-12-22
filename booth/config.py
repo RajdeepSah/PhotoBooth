@@ -44,10 +44,10 @@ class Printer:
     usb_id: str = ""  # e.g. "04a9:3302"; lets the booth see that the printer is off
     media: str = "selphy-postcard"
     sheet_seconds: int = 60  # first guess; the booth then learns the real figure
-    red: float = 1.0  # colour trim for the paper, not the screen
+    red: float = 1.0  # color trim for the paper, not the screen
     green: float = 1.0
     blue: float = 1.0
-    shift_right: int = 0  # centring, in pixels: 12 is about a millimetre
+    shift_right: int = 0  # centering, in pixels: 12 is about a millimeter
     shift_down: int = 0
     hold_while_moving: bool = False
 

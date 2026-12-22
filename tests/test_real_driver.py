@@ -198,7 +198,7 @@ async def test_cups_going_away_and_coming_back(rig, make_queue, store, card):
     assert len(rig.printer.sheets) == 1
 
 
-async def test_cancelling_at_the_printer(rig, make_queue, store, card):
+async def test_canceling_at_the_printer(rig, make_queue, store, card):
     rig.printer.stage_seconds = VISIBLE_PASS
     queue = make_queue()
     async with running(queue.run()):
@@ -206,4 +206,4 @@ async def test_cancelling_at_the_printer(rig, make_queue, store, card):
         await until(lambda: queue.stage == "yellow", 20)
         await queue.cancel(store.job(job.id))
         await until(lambda: not rig.spooled(), 10)
-    assert store.job(job.id).state == "cancelled"
+    assert store.job(job.id).state == "canceled"

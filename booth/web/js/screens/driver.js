@@ -5,7 +5,7 @@ import { fill, h } from '../dom.js';
 
 const REFRESH = 2000;
 const LAYOUTS = { strip: 'Strips', postcard: 'Postcard', grid: 'Four-up', test: 'Test sheet' };
-const STATES = { waiting: 'Printing', done: 'Printed', cancelled: 'Cancelled', lost: 'Lost when the power went' };
+const STATES = { waiting: 'Printing', done: 'Printed', canceled: 'Canceled', lost: 'Lost when the power went' };
 
 export function driver(booth) {
   const element = h('section.driver');
@@ -76,12 +76,12 @@ export function driver(booth) {
         h('div.cell', {}, h('h2', {}, 'Clock'),
           h('p.figure', {}, clock.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })),
           h('p.small', {}, `${clock.toLocaleDateString([], { dateStyle: 'medium' })}. This date goes on every print.`))),
-      h('h2', {}, 'Recent prints'),
-      h('ul.jobs', {}, now.jobs.slice(0, 6).map(jobRow),
-        now.jobs.length ? null : h('li', {}, 'Nothing printed yet')),
       h('div.tools', {},
+        h('h2', {}, 'Recent prints'),
         h('button.quiet', { onclick: () => act('POST', 'driver/test-sheet') }, 'Print a test sheet'),
-        booth.about.can_shut_down && h('button.quiet', { onclick: confirmShutdown }, 'Shut down')));
+        booth.about.can_shut_down && h('button.quiet', { onclick: confirmShutdown }, 'Shut down')),
+      h('ul.jobs', {}, now.jobs.slice(0, 6).map(jobRow),
+        now.jobs.length ? null : h('li', {}, 'Nothing printed yet')));
   }
 
   function supplyCell(supply, low) {

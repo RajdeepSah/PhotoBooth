@@ -24,13 +24,13 @@ queue = "booth"
 usb_id = "04a9:3302"     # Canon SELPHY CP1500; lets the booth see that the printer is off
 media = "selphy-postcard"
 
-# Colour trim for the paper. If prints look yellow, try blue = 1.05. Print a test
+# Color trim for the paper. If prints look yellow, try blue = 1.05. Print a test
 # sheet from the driver's screen after each change.
 red = 1.0
 green = 1.0
 blue = 1.0
 
-# Centring, if the test sheet shows a wider edge on one side: 12 is a millimetre.
+# Centering, if the test sheet shows a wider edge on one side: 12 is a millimeter.
 shift_right = 0
 shift_down = 0
 

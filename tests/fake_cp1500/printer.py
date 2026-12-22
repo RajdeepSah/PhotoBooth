@@ -1,7 +1,7 @@
 """A model of the Canon SELPHY CP1500 as seen from its USB port.
 
 It follows the protocol notes published with Gutenprint's own backend: a job is
-a 32-byte header and three colour planes, and the printer answers every read
+a 32-byte header and three color planes, and the printer answers every read
 with 12 bytes saying what it is doing and what, if anything, is wrong.
 
 The model is only as good as those notes. It proves our software, the CUPS

@@ -1,8 +1,8 @@
 """Lays the photos out on a card, exactly as it will come out of the printer.
 
 Passengers see the very picture that gets printed, only smaller. The printer's
-version adds what the paper loses: a border of card colour that falls off the
-edges, and the colour trim for that printer.
+version adds what the paper loses: a border of card color that falls off the
+edges, and the color trim for that printer.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ BOLD, SEMIBOLD = "BarlowCondensed-ExtraBold.ttf", "BarlowCondensed-SemiBold.ttf"
 
 NIGHT, CREAM, WHITE, YELLOW = "#15161A", "#FBF6EA", "#FFFFFF", "#FFC52E"
 
-LOOKS = {"colour": "Colour", "mono": "Black & white", "warm": "Warm film"}
+LOOKS = {"color": "Color", "mono": "Black & white", "warm": "Warm film"}
 CARDS = {"white": "White", "black": "Black"}
 
 Box = tuple[int, int, int, int]
@@ -89,7 +89,7 @@ def plan(layout: Layout, media: Media) -> Plan:
 
 
 def compose(layout: Layout, media: Media, shots: list[Image.Image], *, name: str, day: date,
-            look: str = "colour", card: str = "white", brighter: bool = False) -> Image.Image:
+            look: str = "color", card: str = "white", brighter: bool = False) -> Image.Image:
     """Draw the card as people will see it: trimmed, and the right way up.
 
     `brighter` is for faces left dark by a bright window behind them. Passengers
@@ -118,10 +118,10 @@ def for_printer(picture: Image.Image, media: Media, printer: Printer, *, card: s
         picture = picture.transpose(Image.Transpose.ROTATE_90)
     sheet = Image.new("RGB", media.size, _background(card))
     sheet.paste(picture, (media.trim_x + printer.shift_right, media.trim_y + printer.shift_down))
-    return _trim_colour(sheet, printer)
+    return _trim_color(sheet, printer)
 
 
-def _trim_colour(sheet: Image.Image, printer: Printer) -> Image.Image:
+def _trim_color(sheet: Image.Image, printer: Printer) -> Image.Image:
     gains = printer.red, printer.green, printer.blue
     if gains == (1.0, 1.0, 1.0):
         return sheet
@@ -129,9 +129,9 @@ def _trim_colour(sheet: Image.Image, printer: Printer) -> Image.Image:
 
 
 def test_sheet(media: Media, printer: Printer, photo: Image.Image, notes: list[str]) -> Image.Image:
-    """A sheet for judging the printer: its colour balance, and how much it cuts off.
+    """A sheet for judging the printer: its color balance, and how much it cuts off.
 
-    The rulers count millimetres from the edge of the raster, so the first
+    The rulers count millimeters from the edge of the raster, so the first
     number still visible on each side is what that side lost.
     """
     width, height = media.size
@@ -159,20 +159,20 @@ def test_sheet(media: Media, printer: Printer, photo: Image.Image, notes: list[s
     patches = ("#FF0000", "#00FF00", "#0000FF", "#00FFFF", "#FF00FF", "#FFFF00", "#8A573A", "#E9B48C")
     for row in (patches, [f"#{level:02X}{level:02X}{level:02X}" for level in range(0, 256, 17)]):
         across = (right - left) / len(row)
-        for index, colour in enumerate(row):
-            draw.rectangle((left + index * across, top, left + (index + 1) * across, top + 110), fill=colour)
+        for index, color in enumerate(row):
+            draw.rectangle((left + index * across, top, left + (index + 1) * across, top + 110), fill=color)
         top += 130
     # Below the vertical rulers, so nothing overlaps them.
     top = max(top, height // 2 + 40)
     for note in notes:
         draw.text((left, top), note, font=_font(38), fill=NIGHT)
         top += 52
-    return _trim_colour(sheet, printer)
+    return _trim_color(sheet, printer)
 
 
 def _mono(photo: Image.Image) -> Image.Image:
-    grey = photo.convert("L").point(_CONTRAST)
-    return Image.merge("RGB", (grey, grey, grey))
+    gray = photo.convert("L").point(_CONTRAST)
+    return Image.merge("RGB", (gray, gray, gray))
 
 
 def _warm(photo: Image.Image) -> Image.Image:
@@ -185,7 +185,7 @@ _LIFT = [round(255 * (value / 255) ** 0.65) for value in range(256)]
 
 # A gentle S-curve: darker shadows and brighter highlights around the same middle.
 _CONTRAST = [round(255 * (v + 0.16 * math.sin(2 * math.pi * (v - 0.5)) / 2)) for v in (i / 255 for i in range(256))]
-_LOOKS = {"colour": lambda photo: photo, "mono": _mono, "warm": _warm}
+_LOOKS = {"color": lambda photo: photo, "mono": _mono, "warm": _warm}
 
 
 def _background(card: str) -> str:
@@ -203,15 +203,15 @@ def _draw_footer(picture: Image.Image, box: Box, layout: Layout, card: str, name
         font = _fit(name.upper(), (right - left) * 0.68, (bottom - top) * 0.50)
         draw.text((left, middle), name.upper(), font=font, fill=ink, anchor="lm")
     else:
-        centre, height = (left + right) / 2, bottom - top
+        center, height = (left + right) / 2, bottom - top
         font = _fit(name.upper(), right - left, height * 0.24)
-        draw.text((centre, top + height * 0.29), name.upper(), font=font, fill=ink, anchor="mm")
-        _draw_plate(draw, (centre, top + height * 0.63), round((right - left) * 0.56), day)
+        draw.text((center, top + height * 0.29), name.upper(), font=font, fill=ink, anchor="mm")
+        _draw_plate(draw, (center, top + height * 0.63), round((right - left) * 0.56), day)
 
 
-def _draw_plate(draw: ImageDraw.ImageDraw, centre: tuple[float, float], width: int, day: date) -> None:
+def _draw_plate(draw: ImageDraw.ImageDraw, center: tuple[float, float], width: int, day: date) -> None:
     """The date, stamped on a number plate."""
-    x, y = centre
+    x, y = center
     height = width * 0.36
     box = (x - width / 2, y - height / 2, x + width / 2, y + height / 2)
     draw.rounded_rectangle(box, radius=height * 0.18, fill=YELLOW)

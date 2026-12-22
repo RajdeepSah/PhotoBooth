@@ -116,7 +116,7 @@ describe('the driver', { concurrency: 3 }, () => {
     await page.getByText('Closed for now').waitFor();
     await page.getByRole('button', { name: 'Print a test sheet' }).click();
     await page.getByRole('button', { name: 'Cancel' }).click();
-    await page.getByText('Cancelled').waitFor();
+    await page.getByText('Canceled').waitFor();
     await page.getByRole('button', { name: 'Back to the booth' }).click();
     await page.getByRole('heading', { name: 'The booth is taking a break' }).waitFor();
   });
