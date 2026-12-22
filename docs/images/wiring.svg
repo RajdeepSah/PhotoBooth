@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 648" font-family="Barlow, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="How the parts connect. The car's 12 volt socket charges a power station, which feeds the Raspberry Pi and the printer through an extension cord. The Raspberry Pi runs the display, camera, light, optional GPS receiver and the printer, all over cables.">
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#FFC52E"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6CCDEB"/></marker>
+  </defs>
+  <rect width="1120" height="648" rx="18" fill="#15161A"/>
+
+  <!-- where things are -->
+  <g fill="#1D1F25">
+    <rect x="12" y="140" width="508" height="496" rx="14"/>
+    <rect x="532" y="12" width="576" height="424" rx="14"/>
+    <rect x="532" y="448" width="576" height="188" rx="14"/>
+  </g>
+  <g fill="#B4B2AB" font-size="15" font-weight="600">
+    <text x="32" y="622">On the floor by the front seat</text>
+    <text x="672" y="422">On the front passenger's headrest</text>
+    <text x="552" y="622">Between the front seats</text>
+  </g>
+
+  <!-- power -->
+  <g fill="none" stroke="#FFC52E" stroke-width="3">
+    <path d="M142 88V170" marker-end="url(#p)"/>
+    <path d="M142 296V398" marker-end="url(#p)"/>
+    <path d="M252 432H286V236H314" marker-end="url(#p)"/>
+    <path d="M286 432V540H314" marker-end="url(#p)"/>
+    <path d="M500 236H552" marker-end="url(#p)"/>
+    <path d="M500 540H552" marker-end="url(#p)"/>
+    <path d="M760 98H914" marker-end="url(#p)"/>
+    <path d="M760 262H914" marker-end="url(#p)"/>
+  </g>
+  <!-- data -->
+  <g fill="none" stroke="#6CCDEB" stroke-width="3">
+    <path d="M655 356V490" marker-end="url(#d)"/>
+    <path d="M760 66H914" marker-start="url(#d)" marker-end="url(#d)"/>
+    <path d="M916 172H762" marker-end="url(#d)"/>
+    <path d="M760 292H914" marker-end="url(#d)"/>
+    <path d="M916 354H876V338H762" stroke-dasharray="7 6" marker-end="url(#d)"/>
+  </g>
+
+  <!-- the parts -->
+  <g fill="#2A2D35" stroke="#454956" stroke-width="1.5">
+    <rect x="32" y="24" width="220" height="64" rx="10"/>
+    <rect x="32" y="172" width="220" height="124" rx="10"/>
+    <rect x="32" y="400" width="220" height="64" rx="10"/>
+    <rect x="316" y="200" width="184" height="72" rx="10"/>
+    <rect x="316" y="504" width="184" height="72" rx="10"/>
+    <rect x="554" y="32" width="206" height="324" rx="10"/>
+    <rect x="554" y="492" width="206" height="96" rx="10"/>
+    <rect x="916" y="42" width="176" height="80" rx="10"/>
+    <rect x="916" y="138" width="176" height="68" rx="10"/>
+    <rect x="916" y="236" width="176" height="82" rx="10"/>
+    <rect x="916" y="334" width="176" height="62" rx="10" stroke-dasharray="6 5"/>
+  </g>
+  <g fill="#FBF6EA" font-size="18" font-weight="700">
+    <text x="48" y="52">Car's 12 V socket</text>
+    <text x="48" y="204">Power station</text>
+    <text x="48" y="428">Extension cord</text>
+    <text x="332" y="230">Pi's 27 W supply</text>
+    <text x="332" y="534">Printer's adapter</text>
+    <text x="572" y="66">Raspberry Pi 5</text>
+    <text x="572" y="524">Canon SELPHY</text>
+    <text x="572" y="546">CP1500</text>
+    <text x="932" y="75">Touch display</text>
+    <text x="932" y="168">Webcam</text>
+    <text x="932" y="267">LED light</text>
+    <text x="932" y="360">GPS receiver</text>
+  </g>
+  <g fill="#C9C7C0" font-size="14.5">
+    <text x="48" y="73">Up to 100 W</text>
+    <text x="48" y="228">EcoFlow River 3, 245 Wh</text>
+    <text x="48" y="256">Charges while you drive,</text>
+    <text x="48" y="276">runs with the engine off</text>
+    <text x="48" y="449">6 ft, two outlets</text>
+    <text x="332" y="253">5 V by USB-C</text>
+    <text x="332" y="557">24 V</text>
+    <text x="572" y="90">Runs the whole booth</text>
+    <text x="572" y="128">Fitted with a cooler,</text>
+    <text x="572" y="147">a memory card and</text>
+    <text x="572" y="166">a battery for its clock</text>
+    <text x="572" y="204">All four USB ports are</text>
+    <text x="572" y="223">used: camera, printer,</text>
+    <text x="572" y="242">light and GPS</text>
+    <text x="572" y="570">Switch it on by its button</text>
+    <text x="932" y="98">10 inches</text>
+    <text x="932" y="190">Above the display</text>
+    <text x="932" y="288">Strip, and a MOSFET</text>
+    <text x="932" y="306">board to switch it</text>
+    <text x="932" y="382">Optional</text>
+  </g>
+
+  <!-- the cables -->
+  <g font-size="14" font-weight="600">
+    <g fill="#FFC52E">
+      <text x="156" y="122">Car charging cable</text>
+      <text x="156" y="352">Household power</text>
+      <text x="836" y="117" text-anchor="middle">Power: pins 2, 6</text>
+      <text x="836" y="253" text-anchor="middle">Power: USB plug</text>
+    </g>
+    <g fill="#6CCDEB">
+      <text x="668" y="474">USB cable, 6 ft</text>
+      <text x="836" y="56" text-anchor="middle">Ribbon cable</text>
+      <text x="836" y="162" text-anchor="middle">USB</text>
+      <text x="836" y="311" text-anchor="middle">On/off: pins 12, 14</text>
+      <text x="820" y="357" text-anchor="middle">USB</text>
+    </g>
+  </g>
+
+  <g font-size="14.5" fill="#C9C7C0">
+    <path d="M870 514H914" stroke="#FFC52E" stroke-width="3"/><text x="926" y="519">Power</text>
+    <path d="M870 542H914" stroke="#6CCDEB" stroke-width="3"/><text x="926" y="547">Pictures and signals</text>
+    <path d="M870 570H914" stroke="#6CCDEB" stroke-width="3" stroke-dasharray="7 6"/><text x="926" y="575">Optional</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 392" font-family="Barlow, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Inside the Raspberry Pi. A browser shows the screens and takes the photos, and hands them to the booth program. The booth program lays out the print and gives it to the printer driver one sheet at a time, and the driver sends it to the printer in four passes. Photos are kept only in working memory and erased. The memory card holds counts and settings, never a photo.">
+  <defs>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6CCDEB"/></marker>
+  </defs>
+  <rect width="1120" height="392" rx="18" fill="#15161A"/>
+  <rect x="186" y="14" width="748" height="364" rx="14" fill="#1D1F25"/>
+  <text x="206" y="356" font-size="15" font-weight="600" fill="#B4B2AB">Inside the Raspberry Pi</text>
+  <g fill="#2A2D35" stroke="#454956" stroke-width="1.5">
+    <rect x="20" y="40" width="120" height="56" rx="10"/><rect x="20" y="128" width="120" height="56" rx="10"/>
+    <rect x="214" y="34" width="184" height="156" rx="10"/><rect x="478" y="34" width="184" height="156" rx="10"/><rect x="742" y="34" width="178" height="156" rx="10"/>
+    <rect x="990" y="72" width="110" height="80" rx="10"/>
+    <rect x="404" y="272" width="186" height="84" rx="10"/><rect x="612" y="272" width="186" height="84" rx="10"/>
+  </g>
+  <g fill="none" stroke="#6CCDEB" stroke-width="3">
+    <path d="M140 68H212" marker-end="url(#d)"/>
+    <path d="M140 156H212" marker-start="url(#d)" marker-end="url(#d)"/>
+    <path d="M398 88H476" marker-end="url(#d)"/>
+    <path d="M478 146H400" marker-end="url(#d)"/>
+    <path d="M662 88H740" marker-end="url(#d)"/>
+    <path d="M742 146H664" marker-end="url(#d)"/>
+    <path d="M920 112H988" marker-start="url(#d)" marker-end="url(#d)"/>
+    <path d="M526 190V270" marker-start="url(#d)" marker-end="url(#d)"/>
+    <path d="M626 190V270" marker-start="url(#d)" marker-end="url(#d)"/>
+  </g>
+  <g fill="#FBF6EA" font-size="18" font-weight="700">
+    <text x="36" y="74">Camera</text><text x="36" y="162">Display</text>
+    <text x="230" y="66">Browser</text><text x="494" y="66">Booth program</text><text x="758" y="66">Printer driver</text>
+    <text x="1006" y="104">Printer</text>
+    <text x="420" y="302">Working memory</text><text x="628" y="302">Memory card</text>
+  </g>
+  <g fill="#C9C7C0" font-size="14.5">
+    <text x="230" y="98">Shows the screens</text><text x="230" y="118">and takes the photos</text>
+    <text x="494" y="98">Lays out the print,</text><text x="494" y="118">counts paper and ink,</text><text x="494" y="138">erases the photos.</text><text x="494" y="170">No internet access</text>
+    <text x="758" y="98">Splits the picture</text><text x="758" y="118">into yellow, magenta</text><text x="758" y="138">and cyan, then adds</text><text x="758" y="158">the gloss coat</text>
+    <text x="1006" y="128">4 passes</text>
+    <text x="420" y="326">Photos, for 10 minutes</text><text x="420" y="345">after printing</text>
+    <text x="628" y="326">Counts and settings,</text><text x="628" y="345">never a photo</text>
+  </g>
+  <g fill="#6CCDEB" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="166" y="58">Video</text><text x="166" y="146">Touch</text>
+    <text x="438" y="78">Photos</text><text x="438" y="168">Preview</text>
+    <text x="702" y="78">One sheet</text><text x="702" y="168">Progress</text>
+    <text x="956" y="102">USB</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" font-family="Barlow, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="The Raspberry Pi's two rows of 20 pins. Even numbers run along the edge of the board, starting at the end farthest from the USB sockets. The display's red wire goes on pin 2 and its black wire on pin 6; its plug also covers pin 4. The light's switch board connects to pin 12 and pin 14.">
+  <rect width="1120" height="330" rx="18" fill="#15161A"/>
+  <path d="M40 104H1080V270Q1080 288 1062 288H58Q40 288 40 270Z" fill="#1F5B43"/>
+  <path d="M40 104H1080" stroke="#2E7D5E" stroke-width="3"/>
+  <rect x="70" y="106" width="954.5" height="100" rx="6" fill="#0A0B0D"/>
+  <rect x="89.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <circle cx="96.0" cy="132" r="17" fill="#E5484D" stroke="#FBF6EA" stroke-width="2.5"/><text x="96.0" y="137.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FBF6EA">2</text>
+  <rect x="136.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <circle cx="143.5" cy="132" r="17" fill="#6A6E7A" stroke="#FBF6EA" stroke-width="2.5"/><text x="143.5" y="137.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FBF6EA">4</text>
+  <rect x="184.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <circle cx="191.0" cy="132" r="17" fill="#0A0B0D" stroke="#FBF6EA" stroke-width="2.5"/><text x="191.0" y="137.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FBF6EA">6</text>
+  <rect x="231.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="231.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="279.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="279.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="326.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <circle cx="333.5" cy="132" r="17" fill="#6CCDEB" stroke="#FBF6EA" stroke-width="2.5"/><text x="333.5" y="137.5" text-anchor="middle" font-size="16" font-weight="700" fill="#15161A">12</text>
+  <rect x="374.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <circle cx="381.0" cy="132" r="17" fill="#0A0B0D" stroke="#FBF6EA" stroke-width="2.5"/><text x="381.0" y="137.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FBF6EA">14</text>
+  <rect x="421.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="421.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="469.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="469.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="516.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="516.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="564.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="564.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="611.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="611.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="659.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="659.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="706.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="706.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="754.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="754.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="801.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="801.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="849.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="849.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="896.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="896.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="944.0" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="944.0" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="991.5" y="173" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <rect x="991.5" y="125" width="14" height="14" rx="2" fill="#C9A44A"/>
+  <text x="96.0" y="205" text-anchor="middle" font-size="13" fill="#C9C7C0">1</text>
+  <text x="998.5" y="205" text-anchor="middle" font-size="13" fill="#C9C7C0">39</text>
+  <text x="998.5" y="117" text-anchor="middle" font-size="13" fill="#C9C7C0">40</text>
+  <path d="M72.0 110H215.0V154H72.0Z" fill="none" stroke="#FFC52E" stroke-width="2.5" rx="6"/>
+  <g stroke="#B4B2AB" stroke-width="1.5" fill="none">
+    <path d="M143.5 108V74"/><path d="M333.5 113V74"/><path d="M381.0 113V74"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#FBF6EA">
+    <text x="72.0" y="42">Display's plug</text>
+    <text x="327.5" y="42">Light's switch board</text>
+  </g>
+  <g font-size="14.5" fill="#C9C7C0">
+    <text x="72.0" y="64">Red on 2, black on 6</text>
+    <text x="327.5" y="64">TRIG on 12, GND on 14</text>
+    <text x="60" y="262" fill="#E7F3EC">Memory card at this end</text>
+    <text x="1060" y="262" text-anchor="end" fill="#E7F3EC">USB sockets at this end</text>
+    <text x="560" y="262" text-anchor="middle" fill="#E7F3EC">Raspberry Pi 5, seen from above</text>
+    <text x="1080" y="64" text-anchor="end">Edge of the board</text>
+  </g>
+  <path d="M1010 72V98" stroke="#B4B2AB" stroke-width="1.5"/>
+  <text x="560" y="314" text-anchor="middle" font-size="14.5" fill="#C9C7C0">Even numbers run along the edge, odd numbers inside. The display's plug also covers pin 4, which stays unused.</text>
+</svg>
