@@ -44,9 +44,11 @@ class Printer:
     usb_id: str = ""  # e.g. "04a9:3302"; lets the booth see that the printer is off
     media: str = "selphy-postcard"
     sheet_seconds: int = 60  # first guess; the booth then learns the real figure
-    red: float = 1.0  # colour trim for the printer, not the screen
+    red: float = 1.0  # colour trim for the paper, not the screen
     green: float = 1.0
     blue: float = 1.0
+    shift_right: int = 0  # centring, in pixels: 12 is about a millimetre
+    shift_down: int = 0
     hold_while_moving: bool = False
 
 
@@ -111,12 +113,14 @@ CHOICES = {
 RANGES = {
     "session.countdown": (1, 10),
     "session.max_copies": (1, 18),
-    "session.idle_seconds": (15, 600),
+    "session.idle_seconds": (5, 600),
     "session.keep_minutes": (0, 1440),
     "printer.sheet_seconds": (5, 600),
     "printer.red": (0.5, 1.5),
     "printer.green": (0.5, 1.5),
     "printer.blue": (0.5, 1.5),
+    "printer.shift_right": (-60, 60),
+    "printer.shift_down": (-60, 60),
     "stock.paper": (1, 1000),
     "stock.ink": (1, 1000),
     "stock.low": (0, 100),

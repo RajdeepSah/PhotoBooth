@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Photo booth</title>
+  <link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/booth.css">
+  <script type="module" src="/web/js/main.js"></script>
+</head>
+<body>
+  <header class="sign" id="sign">
+    <svg viewBox="0 0 480 132" aria-hidden="true">
+      <defs>
+        <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFC52E"/><stop offset="1" stop-color="#F5AE12"/>
+        </linearGradient>
+        <pattern id="checks" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 92)">
+          <path d="M0 0H8V8H0ZM8 8H16V16H8Z" fill="#15161A"/>
+        </pattern>
+      </defs>
+      <rect class="sign-foot" x="26" y="114" width="428" height="14" rx="7"/>
+      <path class="sign-body" d="M64 6H416Q438 6 443 27L459 98Q463 116 444 116H36Q17 116 21 98L37 27Q42 6 64 6Z"/>
+      <path class="sign-checks" d="M24 92H456L459 98Q463 108 456 108H24Q17 108 21 98Z" fill="url(#checks)"/>
+    </svg>
+    <p id="sign-text" role="status"></p>
+  </header>
+  <main id="stage"></main>
+  <aside id="chip" hidden></aside>
+  <div id="over"></div>
+  <noscript>This booth needs JavaScript.</noscript>
+</body>
+</html>
