@@ -1,0 +1,59 @@
+# Settings for the booth. The installer puts this file at /etc/backseat-booth/booth.toml.
+#
+# After a change:   sudo systemctl restart backseat-booth
+# To check it:      booth doctor
+#
+# Every line is optional. A misspelt setting stops the booth with a message that
+# says which one, rather than being ignored.
+
+[business]
+name = "Backseat Booth"  # printed on every card and shown on the screen
+price = ""               # shown on the start screen, for example "$5 a print"
+pay_url = ""             # shown as a QR code once a print is ready: your Venmo, Cash App or PayPal link
+pay_label = "Enjoyed it? Tip your driver"
+
+[session]
+countdown = 3            # seconds before each photo
+max_copies = 4
+idle_seconds = 45        # then the screen asks "Still there?" and erases the photos 10 seconds later
+keep_minutes = 10        # how long a finished picture is kept in memory for a reprint; 0 erases it at once
+
+[printer]
+mode = "cups"            # "simulated" saves pictures as files instead of printing them
+queue = "booth"
+usb_id = "04a9:3302"     # Canon SELPHY CP1500; lets the booth see that the printer is off
+media = "selphy-postcard"
+
+# Colour trim for the paper. If prints look yellow, try blue = 1.05. Print a test
+# sheet from the driver's screen after each change.
+red = 1.0
+green = 1.0
+blue = 1.0
+
+# Centring, if the test sheet shows a wider edge on one side: 12 is a millimetre.
+shift_right = 0
+shift_down = 0
+
+# Wait for the car to stop before starting a sheet. Needs a GPS receiver, see [motion].
+hold_while_moving = false
+
+[stock]
+paper = 18               # sheets in a full cassette
+ink = 54                 # prints in one ink cartridge
+low = 4                  # warn the driver from here on
+
+[light]
+driver = "none"          # "gpio" once the LED strip is wired up
+pin = 18
+
+[motion]
+driver = "none"          # "gps" once a USB GPS receiver is plugged in
+device = "/dev/ttyACM0"
+
+[driver]
+pin = "0000"             # opens the driver's screen; the installer picks a random one
+shutdown_command = ["systemctl", "poweroff"]
+
+[storage]
+photos = "/run/backseat-booth/photos"  # in memory: gone when the power is
+data = "/var/lib/backseat-booth"       # counts of paper, ink and prints; no pictures

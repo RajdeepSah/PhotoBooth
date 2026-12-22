@@ -42,7 +42,8 @@ def main() -> int:
 
     app = server.create(Booth(settings))
     app.on_startup.append(opened)
-    web.run_app(app, host=settings.server.host, port=settings.server.port, print=None)
+    # The screens never hang up by themselves, so don't wait long for them when stopping.
+    web.run_app(app, host=settings.server.host, port=settings.server.port, shutdown_timeout=2, print=None)
     return 0
 
 

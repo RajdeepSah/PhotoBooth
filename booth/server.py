@@ -123,11 +123,20 @@ async def events(request: web.Request) -> web.StreamResponse:
     response = web.StreamResponse(headers={"Content-Type": "text/event-stream"})
     await response.prepare(request)
     try:
+        await response.write(b"retry: 1000\n\n")  # come back within a second if the booth restarts
         async for status in request.app[BOOTH].updates():
+            if request.transport is None:
+                break  # the screen has gone
             await response.write(b": still here\n\n" if status is None else f"data: {json.dumps(status)}\n\n".encode())
     except ConnectionError:
-        pass  # the screen was reloaded
+        pass  # it went while we were writing
     return response
+
+
+@routes.get("/api/screens")
+async def screens(request: web.Request) -> web.Response:
+    """How many screens are listening. With none, the kiosk restarts its browser."""
+    return web.Response(text=str(request.app[BOOTH].screens))
 
 
 # -- passengers -----------------------------------------------------------------

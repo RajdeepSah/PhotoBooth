@@ -148,6 +148,9 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 // -- Off we go ----------------------------------------------------------------
 
+// The booth's own screen has no mouse, so it needs no pointer.
+document.documentElement.classList.toggle('kiosk', location.search === '?kiosk');
+
 async function open() {
   while (!booth.about) {
     booth.about = await request('GET', 'booth').catch(() => new Promise((done) => setTimeout(done, 1000)));

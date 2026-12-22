@@ -83,6 +83,14 @@ def card(tmp_path):
     return path
 
 
+async def test_a_printer_that_was_never_connected(rig, usb):
+    printer = CupsPrinter("another", usb_id=USB_ID, socket=rig.socket, usb_devices=usb.devices)
+    assert (await printer.health()).fault is faults.NO_SERVICE  # it is on, and about to be set up
+    usb(False)
+    assert (await printer.health()).fault is faults.OFFLINE
+    await printer.close()
+
+
 async def test_the_print_matches_the_picture(rig, make_queue, store, card):
     rig.printer.stage_seconds = VISIBLE_PASS
     expected = Image.open(card).copy()

@@ -1,0 +1,6 @@
+// "Shut down" on the driver's screen.
+polkit.addRule(function (action, subject) {
+    if (subject.user == "booth" && action.id.indexOf("org.freedesktop.login1.power-off") == 0) {
+        return polkit.Result.YES;
+    }
+});

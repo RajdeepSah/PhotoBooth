@@ -1,0 +1,2 @@
+# A Canon SELPHY CP1500 was switched on or plugged in.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04a9", ATTR{idProduct}=="3302", TAG+="systemd", ENV{SYSTEMD_WANTS}+="backseat-booth-printer.service"

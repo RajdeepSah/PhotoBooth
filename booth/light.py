@@ -26,8 +26,11 @@ class Light:
         self._fade: asyncio.Task | None = None
         self._timer: asyncio.TimerHandle | None = None
         if config.light.driver == "gpio":
-            from gpiozero import PWMLED  # only installed on the booth computer
-            self._led = PWMLED(config.light.pin, frequency=1000)
+            try:
+                from gpiozero import PWMLED  # only installed on the booth computer
+                self._led = PWMLED(config.light.pin, frequency=1000)
+            except Exception as error:  # gpiozero has many, and a lamp must not stop the booth
+                log.error("the light does not work: %s", error)
 
     @property
     def is_on(self) -> bool:

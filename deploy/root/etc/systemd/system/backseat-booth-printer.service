@@ -1,0 +1,8 @@
+[Unit]
+Description=Set up the print queue for the CP1500 that was just switched on
+Wants=cups.service
+After=cups.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backseat-booth-printer

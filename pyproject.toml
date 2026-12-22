@@ -6,7 +6,10 @@ requires-python = ">=3.11"
 dependencies = ["aiohttp>=3.11", "Pillow>=11", "segno>=1.6"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.25", "pytest-xdist>=3"]
+dev = ["pytest>=8", "pytest-asyncio>=0.25", "pytest-xdist>=3", "gpiozero>=2"]
+
+[project.scripts]
+booth = "booth.__main__:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -18,5 +21,8 @@ asyncio_default_fixture_loop_scope = "function"
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["booth", "booth.printing"]
+[tool.setuptools.packages.find]
+include = ["booth*"]
+
+[tool.setuptools.package-data]
+"*" = ["*"]

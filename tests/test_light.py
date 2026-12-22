@@ -49,6 +49,15 @@ async def test_it_goes_out_by_itself_if_the_screen_dies(pin, make_config, monkey
     lamp.close()
 
 
+async def test_a_light_that_fails_does_not_stop_the_booth(make_config, monkeypatch):
+    def broken(*args, **options):
+        raise gpiozero.exc.BadPinFactory("no pins here")
+    monkeypatch.setattr(gpiozero, "PWMLED", broken)
+    lamp = Light(make_config(light={"driver": "gpio"}))
+    lamp.turn(True)
+    lamp.close()
+
+
 async def test_a_booth_without_a_light_does_not_mind(make_config):
     lamp = Light(make_config())
     lamp.turn(True)

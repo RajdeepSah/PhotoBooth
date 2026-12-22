@@ -1,0 +1,12 @@
+[Unit]
+Description=Print spool in memory, so that no photo is ever written to the card
+Before=cups.service
+
+[Mount]
+What=tmpfs
+Where=/var/spool/cups
+Type=tmpfs
+Options=mode=0710,gid=lp,size=128M
+
+[Install]
+RequiredBy=cups.service

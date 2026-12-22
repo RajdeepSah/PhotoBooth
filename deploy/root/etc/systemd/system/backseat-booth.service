@@ -1,0 +1,32 @@
+[Unit]
+Description=Backseat photo booth
+Wants=cups.service
+After=cups.service
+StartLimitIntervalSec=0
+
+[Service]
+User=booth
+ExecStart=/usr/bin/python3 -m booth --config /etc/backseat-booth/booth.toml serve
+Environment=PYTHONPATH=/opt/backseat-booth
+Restart=always
+RestartSec=1
+# Except after a mistake in the settings (2), which won't mend itself.
+RestartPreventExitStatus=2
+
+# Photos live here, in memory. They outlast a crash, but not the power.
+RuntimeDirectory=backseat-booth
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+StateDirectory=backseat-booth
+WorkingDirectory=/run/backseat-booth
+
+# The booth can change nothing else on this computer, and reach no other.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

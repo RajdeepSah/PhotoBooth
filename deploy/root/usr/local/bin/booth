@@ -1,0 +1,4 @@
+#!/bin/bash
+# Runs the booth's own commands with this computer's settings, for example `booth doctor`.
+exec sudo -u booth env PYTHONPATH=/opt/backseat-booth \
+    python3 -m booth --config /etc/backseat-booth/booth.toml "$@"

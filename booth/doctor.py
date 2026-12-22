@@ -43,7 +43,8 @@ def _printer(config: Config) -> Iterator[Finding]:
     except ipp.Unreachable:
         yield BAD, "Printer: CUPS is not running. Start it with: sudo systemctl start cups"
     except ipp.IppError as error:
-        yield BAD, f"Printer: the queue \"{config.printer.queue}\" is not set up ({error}). Run deploy/install.sh again."
+        yield BAD, (f"Printer: not set up yet ({error}). It sets itself up when you switch it on. "
+                    "If it is on, check its USB cable.")
     else:
         if health.fault:
             yield BAD, f"Printer: {health.fault.title.lower()}. {health.fault.fix}"
@@ -86,8 +87,9 @@ def _power(config: Config) -> Iterator[Finding]:
     if not shutil.which("vcgencmd"):
         return
     answer = subprocess.run(["vcgencmd", "get_throttled"], capture_output=True, text=True).stdout.strip()
-    flags = int(answer.partition("=")[2] or "0", 16)
-    if flags & 0x10001:
+    if not answer.startswith("throttled="):
+        yield WARNING, "Power: could not be read."
+    elif int(answer.removeprefix("throttled="), 16) & 0x10001:
         yield BAD, "Power: the voltage has dipped since start-up. Use the official 27 W supply and a short cable."
     else:
         yield GOOD, "Power: steady since start-up."

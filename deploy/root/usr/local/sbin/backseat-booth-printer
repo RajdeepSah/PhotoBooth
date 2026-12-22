@@ -1,0 +1,23 @@
+#!/bin/bash
+# Points the "booth" print queue at the CP1500 that is plugged in. It runs every
+# time one is switched on, so a spare printer needs no setting up.
+
+set -euo pipefail
+
+for _ in 1 2 3 4 5; do
+    address=$(/usr/lib/cups/backend/gutenprint53+usb 2> /dev/null |
+        grep -o -m 1 'gutenprint53+usb://canon-cp1500/[^ ]*' || true)
+    [ -n "$address" ] && break
+    sleep 2  # it takes a moment to wake up, or it may be printing
+done
+if [ -z "$address" ]; then
+    echo "No Canon SELPHY CP1500 found. Is it switched on, and connected by USB?" >&2
+    exit 1
+fi
+
+if [ "$(LC_ALL=C lpstat -v booth 2> /dev/null)" = "device for booth: $address" ]; then
+    exit 0
+fi
+lpadmin -p booth -E -v "$address" -m gutenprint.5.3://canon-cp1500/expert \
+    -o PageSize=Postcard -o StpBorderless=True
+echo "The booth now prints to $address"

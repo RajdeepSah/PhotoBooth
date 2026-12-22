@@ -1,0 +1,37 @@
+#!/bin/bash
+# Shows the booth full screen, and brings it back whenever it goes away.
+
+address=http://localhost:8080
+profile=$XDG_RUNTIME_DIR/backseat-booth-browser  # in memory, where a power cut can't damage it
+
+exec 9> "$XDG_RUNTIME_DIR/backseat-booth-kiosk.lock"
+flock --nonblock 9 || exit 0  # it is already running
+
+while true; do
+    until curl --silent --output /dev/null "$address"; do sleep 1; done
+
+    rm -rf "$profile"  # whatever went wrong last time, start afresh
+    chromium --kiosk --ozone-platform=wayland --user-data-dir="$profile" \
+        --no-first-run --noerrdialogs --password-store=basic --disable-features=Translate \
+        --disable-pinch --overscroll-history-navigation=0 "$address/?kiosk" 9>&- &
+    browser=$!
+
+    # A page that has crashed stops listening to the booth. Its window stays
+    # open, so nothing but this would notice.
+    silent=0
+    patience=30  # checks, two seconds apart: the first page can take a while
+    while kill -0 $browser 2> /dev/null && [ $silent -lt $patience ]; do
+        sleep 2
+        case $(curl --silent "$address/api/screens") in
+            0) silent=$((silent + 1)) ;;
+            ?*)
+                [ $patience = 5 ] || wlrctl pointer move 1 1  # nudges the page into hiding the mouse pointer
+                silent=0
+                patience=5
+                ;;
+        esac
+    done
+    kill -KILL $browser 2> /dev/null
+    wait $browser
+    sleep 1
+done

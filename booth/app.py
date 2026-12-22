@@ -30,6 +30,7 @@ from .store import Job, Store
 log = logging.getLogger(__name__)
 
 SAMPLES = Path(__file__).parent / "samples"
+HEARTBEAT = 5.0
 
 
 def make_printer(config: Config) -> Printer:
@@ -80,21 +81,26 @@ class Booth:
         for listener in self._listeners:
             listener.set()
 
+    @property
+    def screens(self) -> int:
+        return len(self._listeners)
+
     async def updates(self) -> AsyncIterator[dict | None]:
-        """The status now and after every change, with a None when nothing has happened for a while."""
-        listener, last = asyncio.Event(), None
+        """The status now and after every change, with a None when nothing has happened for a while.
+
+        Those moments are when a screen that has gone away is noticed.
+        """
+        listener, last, spoke = asyncio.Event(), None, time.monotonic()
         self._listeners.add(listener)
         try:
             while True:
                 listener.clear()
                 status = self.status()
-                if status != last:
-                    yield status
-                    last = status
-                try:
-                    await asyncio.wait_for(listener.wait(), 15)
-                except TimeoutError:
-                    yield None
+                if status != last or time.monotonic() - spoke >= HEARTBEAT:
+                    yield status if status != last else None
+                    last, spoke = status, time.monotonic()
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(listener.wait(), HEARTBEAT)
         finally:
             self._listeners.discard(listener)
 

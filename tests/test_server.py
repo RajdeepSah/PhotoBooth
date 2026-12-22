@@ -9,7 +9,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from conftest import until
 from PIL import Image, ImageChops, ImageStat
 
-from booth import faults, server
+from booth import app, faults, server
 from booth.app import Booth
 from booth.media import MEDIA
 
@@ -172,8 +172,19 @@ async def test_the_screen_hears_about_changes(browser):
                 if line.startswith(b"data: "):
                     return json.loads(line[6:])["closed"]
         assert await closed() is None
+        assert await browser.ask("GET", "screens") == b"1"
         browser.printer.fault = faults.PAPER_JAM
         assert (await closed())["title"] == "The paper is stuck"
+
+
+async def test_a_screen_that_dies_is_noticed(browser, monkeypatch):
+    monkeypatch.setattr(app, "HEARTBEAT", 0.05)
+    reader, writer = await asyncio.open_connection("127.0.0.1", browser.http.port)
+    writer.write(b"GET /api/events HTTP/1.1\r\nHost: booth\r\n\r\n")
+    await reader.readuntil(b"data: ")
+    assert browser.booth.screens == 1
+    writer.transport.abort()
+    await until(lambda: browser.booth.screens == 0)
 
 
 async def test_the_drivers_requests_need_the_pin(browser):

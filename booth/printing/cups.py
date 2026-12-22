@@ -33,8 +33,11 @@ class CupsPrinter:
     async def health(self) -> Health:
         try:
             state, message, reasons = await self._queue()
-        except (ipp.Unreachable, ipp.IppError) as error:
-            log.warning("printer status: %s", error)
+        except ipp.IppError as error:
+            # A printer gets its queue the first time it is switched on.
+            not_set_up = error.status == ipp.NOT_FOUND and not self._plugged_in()
+            return Health(OFFLINE if not_set_up else NO_SERVICE)
+        except ipp.Unreachable:
             return Health(NO_SERVICE)
         stopped = state == STOPPED
         if not self._plugged_in():
