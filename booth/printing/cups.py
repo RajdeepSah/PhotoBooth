@@ -42,12 +42,16 @@ class CupsPrinter:
         stopped = state == STOPPED
         if not self._plugged_in():
             return Health(OFFLINE, stopped=stopped)
-        # An idle queue goes on showing whatever its last sheet left behind. Only
-        # "offline" means something then: a sheet is waiting for the printer.
+        # An idle queue goes on showing whatever its last sheet left behind.
         if state == IDLE:
-            message, reasons = "", [reason for reason in reasons if reason.startswith("offline")]
-        # A queue that has just been restarted drops its message at once but keeps
-        # its old alerts for a moment.
+            message = ""
+        # The CP1500's driver raises "media-empty" for every fault, and takes it back
+        # only when the printer has answered it again, which can be well after the queue
+        # was restarted. So over USB the code in the message says what is wrong. Only
+        # "offline" always means something: a sheet is waiting for the printer.
+        if state == IDLE or self._usb_id:
+            reasons = [reason for reason in reasons if reason.startswith("offline")]
+        # Other queues also drop their message on a restart before their old alerts.
         elif state == PROCESSING and not message:
             reasons = []
         return Health(diagnose(message, reasons, stopped=stopped),

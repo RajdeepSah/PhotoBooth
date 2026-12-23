@@ -119,18 +119,20 @@ async def test_no_picture_stays_on_disk_after_printing(rig, make_queue, store, c
         await until(lambda: not rig.spooled(), 10)
 
 
-async def test_running_out_of_paper(rig, make_queue, store, card):
-    rig.printer.load(paper=1)
+@pytest.mark.parametrize("supply, fault", [("paper", faults.NO_PAPER), ("ink", faults.NO_INK)])
+async def test_running_out(rig, make_queue, store, card, supply, fault):
+    rig.printer.load(**{supply: 1})
     queue = make_queue()
     async with running(queue.run()):
         job = queue.add(card, "strip", 2)
-        await until(lambda: queue.fault is faults.NO_PAPER, 20)
-        assert queue.paper == 0
-        rig.printer.load(paper=18)
-        await queue.fixed()
+        await until(lambda: queue.fault is fault, 20)
+        assert getattr(queue, supply) == 0
+        rig.printer.load(**{supply: 18})
+        await queue.refilled(supply, 18)
         await until(lambda: store.job(job.id).state == "done", 20)
     assert len(rig.printer.sheets) == 2
-    assert queue.paper == rig.printer.paper == 17
+    assert getattr(queue, supply) == 17
+    assert (queue.paper, queue.ink) == (rig.printer.paper, rig.printer.ink)
 
 
 async def test_a_paper_jam(rig, make_queue, store, card):

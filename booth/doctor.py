@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import asyncio
-import importlib.util
 import shutil
 import subprocess
+import sys
+import tempfile
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
@@ -64,10 +65,19 @@ def _camera(config: Config) -> Iterator[Finding]:
 def _light(config: Config) -> Iterator[Finding]:
     if config.light.driver == "none":
         yield WARNING, "Light: none. Photos after dark will rely on the screen's glow."
-    elif importlib.util.find_spec("gpiozero"):
-        yield GOOD, f"Light: on GPIO{config.light.pin}."
+    elif problem := _pins():
+        yield BAD, f"Light: this computer can't switch it ({problem}). Run deploy/install.sh again."
     else:
-        yield BAD, "Light: gpiozero is not installed. Run deploy/install.sh again."
+        yield GOOD, f"Light: switched by GPIO{config.light.pin}. Check that it comes on with the camera."
+
+
+def _pins() -> str | None:
+    """What keeps us from the computer's pins, if anything. It takes none of them,
+    because the booth may be using them right now."""
+    reach = "from gpiozero.pins.lgpio import LGPIOFactory; LGPIOFactory().close()"
+    with tempfile.TemporaryDirectory() as folder:  # lgpio leaves a file wherever it starts
+        done = subprocess.run([sys.executable, "-c", reach], cwd=folder, capture_output=True, text=True)
+    return done.stderr.strip().splitlines()[-1] if done.returncode else None
 
 
 def _gps(config: Config) -> Iterator[Finding]:

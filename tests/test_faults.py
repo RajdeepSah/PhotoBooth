@@ -2,6 +2,7 @@ import pytest
 
 from booth import faults
 from booth.faults import diagnose
+from booth.printing.cups import IDLE, PROCESSING, STOPPED, CupsPrinter
 
 
 @pytest.mark.parametrize("message, reasons, stopped, expected", [
@@ -19,3 +20,26 @@ from booth.faults import diagnose
 ])
 def test_diagnosis(message, reasons, stopped, expected):
     assert diagnose(message, reasons, stopped=stopped) is expected
+
+
+@pytest.mark.parametrize("usb_id, state, message, reasons, expected", [
+    # What a real queue says after a restart, until the printer has answered.
+    ("1:2", PROCESSING, "", ["media-empty"], None),
+    ("1:2", PROCESSING, "Printing started", ["media-empty"], None),
+    ("1:2", PROCESSING, "Printing page 1, 49%", ["media-empty", "connecting-to-device"], None),
+    ("1:2", PROCESSING, "Printer error: No Ink (07)", ["none"], faults.NO_INK),
+    ("1:2", STOPPED, "Printer error: Paper jam (0b)", ["media-empty", "paused"], faults.PAPER_JAM),
+    ("1:2", IDLE, "Printer error: No Ink (07)", ["media-empty"], None),
+    ("1:2", IDLE, "", ["offline-report"], faults.OFFLINE),
+    # A printer on the network has no codes, only the alerts.
+    ("", PROCESSING, "Sending data to printer.", ["media-empty-error"], faults.NO_PAPER),
+    ("", PROCESSING, "", ["media-empty-error"], None),
+])
+async def test_what_a_queue_says(monkeypatch, usb_id, state, message, reasons, expected):
+    async def says():
+        return state, message, reasons
+    printer = CupsPrinter("booth", usb_id=usb_id)
+    monkeypatch.setattr(printer, "_queue", says)
+    monkeypatch.setattr(printer, "_plugged_in", lambda: True)
+    assert (await printer.health()).fault is expected
+    await printer.close()

@@ -27,9 +27,11 @@ desktop_home=$(getent passwd "$desktop_user" | cut -d: -f6)
 # ------------------------------------------------------------------------------
 say "Installing packages"
 export DEBIAN_FRONTEND=noninteractive
-packages=(curl wlrctl polkitd cups cups-filters python3-aiohttp python3-pil python3-segno python3-gpiozero python3-lgpio)
+packages=(curl wlrctl polkitd cups cups-filters python3-aiohttp python3-pil python3-segno python3-gpiozero)
 command -v chromium > /dev/null || packages+=(chromium)
 apt-get update -qq
+# Only the light needs this one. Raspberry Pi OS has it, plain Debian does not.
+if apt-get install -qq --simulate python3-lgpio > /dev/null 2>&1; then packages+=(python3-lgpio); fi
 apt-get install -qq --no-install-recommends "${packages[@]}"
 
 # ------------------------------------------------------------------------------

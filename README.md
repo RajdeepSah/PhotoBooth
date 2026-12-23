@@ -57,7 +57,7 @@ The software is finished and has been run from end to end. No physical part has 
 | Taking, previewing, retaking, printing and reprinting, in a real browser with a stand-in camera | The Raspberry Pi with its display, camera and light |
 | Printing through the CP1500's real driver, with a program standing in for the printer | A real CP1500: its colors, trimming and speed |
 | Running out of paper or ink, jams, a printer that is switched off, and crashes in the middle of a print, without losing a print or printing one twice | Printing while the car is moving |
-| The installer, from an empty system to a running booth that recovers from a power cut | Heat, vibration and hours on battery |
+| The installer, from an empty system to a running booth that recovers from a power cut. This was Ubuntu 25.10, a close relative of the Raspberry Pi's own system | Heat, vibration and hours on battery |
 
 The [build guide](docs/build.md) ends with the checks for the right-hand column.
 

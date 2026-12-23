@@ -28,9 +28,10 @@ HEADER = 32
 
 class FakeCP1500:
     def __init__(self, socket_path: str | Path, *, stage_seconds: float = 0.3,
-                 paper: int = 18, ink: int = 54) -> None:
+                 answer_seconds: float = 0.1, paper: int = 18, ink: int = 54) -> None:
         self.socket_path = Path(socket_path)
         self.stage_seconds = stage_seconds
+        self.answer_seconds = answer_seconds  # until it does, the queue shows its last fault's alert
         self.paper = paper
         self.ink = ink
         self.sheets: list[Image.Image] = []   # finished prints, in order
@@ -156,6 +157,7 @@ class FakeCP1500:
                     self._receive(exactly(length))
                     client.sendall(b"\x01")
                 else:
+                    time.sleep(self.answer_seconds)
                     reply = self.status()[:length]
                     client.sendall(struct.pack("=I", len(reply)) + reply)
         except (ConnectionError, OSError):
