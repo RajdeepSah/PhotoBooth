@@ -109,8 +109,9 @@ if ! grep -qs backseat-booth-kiosk "$autostart"; then
     echo '/usr/local/bin/backseat-booth-kiosk &' | sudo -u "$desktop_user" tee -a "$autostart" > /dev/null
 fi
 if command -v raspi-config > /dev/null; then
-    raspi-config nonint do_boot_behavior B4  # log in to the desktop by itself
-    raspi-config nonint do_blanking 1         # and never turn the screen off
+    # Log in to the desktop by itself, and never turn the screen off. "Behaviour" is their spelling.
+    raspi-config nonint do_boot_behaviour B4 && raspi-config nonint do_blanking 1 ||
+        echo "That didn't work. Run sudo raspi-config yourself: turn on desktop autologin, and turn off screen blanking."
 fi
 
 # ------------------------------------------------------------------------------

@@ -12,7 +12,7 @@ while true; do
 
     rm -rf "$profile"  # whatever went wrong last time, start afresh
     chromium --kiosk --ozone-platform=wayland --user-data-dir="$profile" \
-        --no-first-run --noerrdialogs --password-store=basic --disable-features=Translate \
+        --no-first-run --noerrdialogs --password-store=basic --disable-features=Translate --disable-extensions \
         --disable-pinch --overscroll-history-navigation=0 "$address/?kiosk" 9>&- &
     browser=$!
 
